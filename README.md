@@ -12,8 +12,8 @@ Periodically syncs events from a WeTicket Storefront RSS feed into a custom post
 |---|---|
 | **Requires WordPress** | 5.8+ |
 | **Tested up to** | 6.5 |
-| **Requires PHP** | 7.4+ |
-| **Stable tag** | 1.1.1 |
+| **Requires PHP** | 8.1+ |
+| **Stable tag** | 1.2.0 |
 | **License** | [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html) |
 | **Tags** | events, ticketing, weticket, sync, twig |
 
@@ -95,7 +95,7 @@ composer install
 vendor/bin/phpunit
 ```
 
-Continuous integration (GitHub Actions) runs the test suite on PHP 7.4, 8.1, and 8.3 for every push to `main` and every pull request.
+Continuous integration (GitHub Actions) runs the test suite on PHP 8.1, 8.3, and 8.4 for every push to `main` and every pull request.
 
 ### Releasing
 
@@ -109,6 +109,11 @@ git push origin v1.0.0
 The release workflow installs production dependencies only (Twig, no dev tools), packages the `weticket-wordpress-sync/` plugin folder with `vendor/` bundled, and attaches `weticket-wordpress-sync-v1.0.0.zip` to the release — ready to upload to WordPress.
 
 ## Changelog
+
+### 1.2.0
+
+- Security: Twig updated from 3.11 to 3.31 (fixes known Twig vulnerabilities, including sandbox bypasses).
+- Minimum PHP version raised from 7.4 to 8.1, because the patched Twig releases need PHP 8.1. Sites on PHP 7.4 or 8.0 keep running 1.1.1 and should upgrade PHP before installing 1.2.0.
 
 ### 1.1.1
 
